@@ -38,6 +38,11 @@ public final class PrimeWorldRTP extends JavaPlugin implements Listener, Command
             getCommand("primeworldrtp").setExecutor(this);
         } else {
             getLogger().severe("Command primeworldrtp is missing from plugin.yml");
+                    if (getCommand("rtp") != null) {
+            getCommand("rtp").setExecutor(this);
+        } else {
+            getLogger().severe("Command rtp is missing from plugin.yml");
+        }
         }
         getServer().getPluginManager().registerEvents(this, this);
         getLogger().info("PrimeWorldRTP enabled for Paper 1.16.5.");
