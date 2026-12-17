@@ -1,0 +1,63 @@
+
+name: Build PrimeWorldRTP
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Prepare Maven source files
+        run: |
+          mkdir -p src/main/java/ua/primeworld/rtp src/main/resources
+          cp PrimeWorldRTP.java src/main/java/ua/primeworld/rtp/PrimeWorldRTP.java
+          cat > src/main/resources/plugin.yml <<'PLUGIN'
+          name: PrimeWorldRTP
+          version: 1.0.0
+          main: ua.primeworld.rtp.PrimeWorldRTP
+          api-version: '1.16'
+          commands:
+            rtp:
+              description: Opens the PRIMEWORLD RTP menu
+              usage: /rtp
+          PLUGIN
+          cat > src/main/resources/config.yml <<'CONFIG'
+          allowed-worlds:
+            - world
+          location-attempts: 60
+          near:
+            min-distance: 100
+            max-distance: 300
+            cooldown-seconds: 300
+          close:
+            min-distance: 500
+            max-distance: 1500
+            cooldown-seconds: 20
+          far:
+            min-distance: 3000
+            max-distance: 10000
+            cooldown-seconds: 60
+          CONFIG
+
+      - name: Build plugin
+        run: mvn -B -ntp clean package
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrimeWorldRTP
+          path: target/PrimeWorldRTP.jar
+          if-no-files-found: error
