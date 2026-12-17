@@ -1,0 +1,11 @@
+name: PrimeWorldRTP
+version: 1.1.0
+main: ua.primeworld.rtp.PrimeWorldRTP
+api-version: '1.16'
+author: PRIMEWORLD
+description: Random teleportation for PRIMEWORLD
+commands:
+  primeworldrtp:
+    description: Opens the PRIMEWORLD RTP menu or starts a selected RTP mode
+    usage: /primeworldrtp [near|close|far]
+    aliases: [pwrtp]

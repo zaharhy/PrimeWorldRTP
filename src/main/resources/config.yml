@@ -1,0 +1,17 @@
+world: world
+location-attempts: 60
+
+near:
+  min-distance: 100
+  max-distance: 300
+  cooldown-seconds: 300
+
+close:
+  min-distance: 500
+  max-distance: 1500
+  cooldown-seconds: 20
+
+far:
+  min-distance: 3000
+  max-distance: 10000
+  cooldown-seconds: 60
