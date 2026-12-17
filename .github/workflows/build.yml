@@ -1,0 +1,31 @@
+name: Build PrimeWorldRTP
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build plugin
+        run: mvn -B package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrimeWorldRTP
+          path: target/*.jar
